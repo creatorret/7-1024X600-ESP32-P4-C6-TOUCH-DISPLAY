@@ -25,7 +25,6 @@ jobs:
         run: |
           . $IDF_PATH/export.sh
           cd $PROJECT_DIR
-          idf.py set-target esp32p4
           idf.py build
           cd build
           esptool.py --chip esp32p4 merge_bin -o ../../../../merged-firmware.bin --flash_mode dio --flash_size 16MB @flash_args
@@ -34,4 +33,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: esp32-p4-firmware
-          path: merged-firmware.bin
+          path: |
+            merged-firmware.bin
+            examples/esp-idf/11_7inch_lvgl_demo_v9/build/*.elf
