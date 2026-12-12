@@ -7,7 +7,7 @@ on:
 
 env:
   # Замените на точное имя папки с нужным примером из директории examples
-  PROJECT_DIR: examples/factory_demo
+  PROJECT_DIR: examples/esp-idf/11_7inch_lvgl_demo_v9
 
 jobs:
   build:
@@ -27,8 +27,9 @@ jobs:
           cd $PROJECT_DIR
           idf.py set-target esp32p4
           idf.py build
-          # Объединяем загрузчик, таблицу разделов и прошивку в один файл по адресу 0x0
-          esptool.py --chip esp32p4 merge_bin -o ../../merged-firmware.bin --flash_mode dio --flash_size 16MB @flash_args
+          cd build
+          esptool.py --chip esp32p4 merge_bin -o ../../../../merged-firmware.bin --flash_mode dio --flash_size 16MB @flash_args
+
 
       - name: Upload Firmware Artifact
         uses: actions/upload-artifact@v4
